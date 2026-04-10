@@ -1,0 +1,379 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{background:#0f1117;color:#e8eaf0;font-family:var(--font-sans);padding:20px 16px 40px}
+.header{text-align:center;padding:24px 0 28px}
+.header-badge{display:inline-block;background:#1e2433;color:#7c8db5;font-size:12px;letter-spacing:.08em;padding:5px 14px;border-radius:20px;border:0.5px solid #2a3145;margin-bottom:14px}
+.header h1{font-size:24px;font-weight:500;color:#e8eaf0;margin-bottom:8px;line-height:1.3}
+.header p{font-size:14px;color:#6b7a99}
+.tabs{display:flex;gap:4px;background:#161b27;border-radius:10px;padding:4px;margin-bottom:24px;overflow-x:auto}
+.tab{flex:1;min-width:70px;padding:10px 6px;font-size:12px;font-weight:500;border:none;background:transparent;color:#6b7a99;border-radius:7px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.tab.active{background:#1e2a45;color:#6ba3e8}
+.section{display:none}
+.section.active{display:block}
+
+.error-card{background:#161b27;border:0.5px solid #2a3145;border-radius:12px;padding:18px;margin-bottom:12px;cursor:pointer;transition:border-color .2s}
+.error-card:hover{border-color:#3a4a6a}
+.error-card.expanded{border-color:#e24b4a55;background:#1e1520}
+.error-card.expanded-purple{border-color:#7c5cbf66;background:#17122a}
+.error-card.expanded-warn{border-color:#85500b66;background:#1a1608}
+.card-header{display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;font-weight:500;padding:4px 11px;border-radius:20px;white-space:nowrap}
+.tag-error{background:#2a1515;color:#f09595}
+.tag-warn{background:#2a1e0a;color:#EF9F27}
+.tag-ss{background:#1a1030;color:#b89af0}
+.tag-ley{background:#0a1e2a;color:#6ba3e8}
+.card-title{font-size:15px;font-weight:500;color:#c8d0e0;flex:1;line-height:1.4}
+.chevron{font-size:14px;color:#6b7a99;transition:transform .25s;flex-shrink:0}
+.card-detail{overflow:hidden;max-height:0;transition:max-height .4s ease}
+.card-detail.open{max-height:800px}
+.detail-inner{padding:14px 0 4px}
+
+.calc-box{background:#0d1119;border-radius:8px;padding:14px;margin-top:10px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid #1e2535;gap:8px;flex-wrap:wrap}
+.calc-row:last-child{border-bottom:none}
+.calc-label{font-size:13px;color:#8892aa;flex:1;min-width:160px}
+.val-error{font-size:14px;font-weight:500;color:#f09595}
+.val-ok{font-size:14px;font-weight:500;color:#7dd4a8}
+.val-neutral{font-size:14px;font-weight:500;color:#c8d0e0}
+.val-warn{font-size:14px;font-weight:500;color:#EF9F27}
+.val-purple{font-size:14px;font-weight:500;color:#b89af0}
+.diff-badge{font-size:12px;background:#2a1515;color:#f09595;padding:4px 10px;border-radius:6px;white-space:nowrap}
+.diff-warn{font-size:12px;background:#2a1e0a;color:#EF9F27;padding:4px 10px;border-radius:6px;white-space:nowrap}
+.diff-purple{font-size:12px;background:#1a1030;color:#b89af0;padding:4px 10px;border-radius:6px;white-space:nowrap}
+
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 0}
+.step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:2px}
+.sn-err{background:#2a1515;color:#f09595}
+.sn-ok{background:#0f2318;color:#7dd4a8}
+.sn-warn{background:#2a1e0a;color:#EF9F27}
+.sn-blue{background:#0a1e2a;color:#6ba3e8}
+.step-text{font-size:14px;color:#8892aa;line-height:1.6}
+.step-text strong{color:#c8d0e0;font-weight:500}
+
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.ic{background:#161b27;border:0.5px solid #2a3145;border-radius:10px;padding:16px 14px}
+.ic-num{font-size:26px;font-weight:500;margin-bottom:5px}
+.ic-label{font-size:13px;color:#6b7a99;line-height:1.4}
+.red{color:#f09595}.amber{color:#EF9F27}.blue{color:#6ba3e8}.purple{color:#b89af0}.teal{color:#7dd4a8}
+
+.bar-section{background:#161b27;border:0.5px solid #2a3145;border-radius:12px;padding:18px;margin-bottom:12px}
+.bar-title{font-size:13px;color:#8892aa;margin-bottom:16px;font-weight:500}
+.bar-item{margin-bottom:15px}
+.bar-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.bar-name{font-size:14px;color:#c8d0e0;flex:1}
+.bar-val{font-size:13px;font-weight:500;white-space:nowrap}
+.bar-track{background:#1e2535;border-radius:4px;height:11px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.fr{background:#A32D2D}.fa{background:#854F0B}.fb{background:#185FA5}.ft{background:#0F6E56}.fp{background:#534AB7}.fg{background:#5F5E5A}
+
+.pq{background:#161b27;border-left:3px solid #185FA5;border-radius:0 10px 10px 0;padding:15px 16px;margin-bottom:10px}
+.pq.law{border-left-color:#7c5cbf}
+.pq.ss{border-left-color:#854F0B}
+.pq-num{font-size:12px;font-weight:500;margin-bottom:5px}
+.pq-num.blue{color:#6ba3e8}.pq-num.purple{color:#b89af0}.pq-num.amber{color:#EF9F27}
+.pq-text{font-size:15px;color:#c8d0e0;line-height:1.5;margin-bottom:6px}
+.pq-sub{font-size:13px;color:#6b7a99;line-height:1.5}
+
+.total-banner{background:#1a1030;border:0.5px solid #7c5cbf44;border-radius:12px;padding:18px;margin-bottom:18px;text-align:center}
+.tb-label{font-size:13px;color:#8892aa;margin-bottom:5px}
+.tb-num{font-size:30px;font-weight:500;color:#b89af0}
+.tb-sub{font-size:13px;color:#6b7a99;margin-top:5px}
+
+.alerta-ley{background:#0a1520;border:0.5px solid #185FA544;border-radius:12px;padding:16px;margin-bottom:12px}
+.al-title{font-size:15px;font-weight:500;color:#6ba3e8;margin-bottom:8px}
+.al-body{font-size:14px;color:#8892aa;line-height:1.6}
+.al-body strong{color:#c8d0e0;font-weight:500}
+</style>
+
+<h2 class="sr-only">Tablero completo de irregularidades financieras — Conjunto Recreo San Ignacio Asamblea 2026</h2>
+
+<div class="app">
+  <div class="header">
+    <div class="header-badge">Asamblea 18 abril 2026</div>
+    <h1>Irregularidades financieras detectadas</h1>
+    <p>Conjunto Recreo San Ignacio · Estados financieros 2025</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('errores')">Errores</button>
+    <button class="tab" onclick="showTab('sinsoporte')">Sin soporte</button>
+    <button class="tab" onclick="showTab('legal')">Legal</button>
+    <button class="tab" onclick="showTab('impacto')">Impacto</button>
+    <button class="tab" onclick="showTab('preguntas')">Preguntas</button>
+  </div>
+
+  <!-- TAB ERRORES -->
+  <div id="errores" class="section active">
+
+    <div class="error-card" onclick="toggle(this,'expanded')">
+      <div class="card-header">
+        <span class="tag tag-error">Error</span>
+        <span class="card-title">Descuento pronto pago — variación sumada al revés</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">2025</span><span class="val-neutral">($5.444.999)</span></div>
+          <div class="calc-row"><span class="calc-label">2024</span><span class="val-neutral">($3.869.000)</span></div>
+          <div class="calc-row"><span class="calc-label">Variación en el documento</span><span class="val-error">($9.313.999) ✗</span></div>
+          <div class="calc-row"><span class="calc-label">Variación real (resta)</span><span class="val-ok">($1.575.999) ✓</span></div>
+          <div class="calc-row"><span class="calc-label">Error</span><span class="diff-badge">$7.738.000 de diferencia</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-err">✗</div><div class="step-text">Sumó en lugar de restar: 5.444.999 + 3.869.000 = 9.313.999</div></div>
+        <div class="step"><div class="step-num sn-ok">✓</div><div class="step-text">Correcto: 5.444.999 − 3.869.000 = <strong>1.575.999</strong></div></div>
+      </div></div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded')">
+      <div class="card-header">
+        <span class="tag tag-error">Error</span>
+        <span class="card-title">Gastos no operacionales — variación neta mal calculada</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Gastos financieros: 1.636.859 − 74.553</span><span class="val-ok">= 1.562.306 ✓</span></div>
+          <div class="calc-row"><span class="calc-label">Otros gastos: 3.047.694 − 1.943.594</span><span class="val-ok">= 1.104.100 ✓</span></div>
+          <div class="calc-row"><span class="calc-label">Variación neta real: 1.562.306 − 1.104.100</span><span class="val-ok">= 458.206 ✓</span></div>
+          <div class="calc-row"><span class="calc-label">Variación en el documento</span><span class="val-error">(2.666.406) ✗</span></div>
+          <div class="calc-row"><span class="calc-label">Error</span><span class="diff-badge">$3.124.612 de diferencia</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-ok">✓</div><div class="step-text">Variaciones individuales bien: <strong>+1.562.306</strong> y <strong>+1.104.100</strong></div></div>
+        <div class="step"><div class="step-num sn-err">✗</div><div class="step-text">Total neto mal: muestra <strong>(2.666.406) negativo</strong> cuando debe ser <strong>+458.206 positivo</strong></div></div>
+      </div></div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded')">
+      <div class="card-header">
+        <span class="tag tag-error">Error</span>
+        <span class="card-title">Nota 9 — resultado del ejercicio mal digitado</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Resultado correcto (Nota 15)</span><span class="val-ok">−$42.162.712 ✓</span></div>
+          <div class="calc-row"><span class="calc-label">Lo que dice la Nota 9</span><span class="val-error">−$24.662.712 ✗</span></div>
+          <div class="calc-row"><span class="calc-label">Diferencia</span><span class="diff-badge">$17.500.000 entre notas</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-err">✗</div><div class="step-text">Nota 9 muestra <strong>−$24,6M</strong> — ese dato no existe en ningún otro cálculo</div></div>
+        <div class="step"><div class="step-num sn-ok">✓</div><div class="step-text">Nota 15 confirma <strong>−$42.162.712</strong>. Error de $17,5M entre dos notas del mismo documento.</div></div>
+      </div></div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded')">
+      <div class="card-header">
+        <span class="tag tag-error">Error</span>
+        <span class="card-title">Gastos operacionales — signo de variación invertido</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Total gastos 2025</span><span class="val-neutral">$309.378.446</span></div>
+          <div class="calc-row"><span class="calc-label">Total gastos 2024</span><span class="val-neutral">$193.699.099</span></div>
+          <div class="calc-row"><span class="calc-label">Variación real (subida)</span><span class="val-ok">+$115.679.347 ✓</span></div>
+          <div class="calc-row"><span class="calc-label">Variación en el documento</span><span class="val-error">(115.679.347) negativo ✗</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-err">✗</div><div class="step-text">Los gastos <strong>aumentaron</strong> $115M — la variación debe ser positiva, no negativa.</div></div>
+      </div></div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded-warn')">
+      <div class="card-header">
+        <span class="tag tag-warn">Alerta</span>
+        <span class="card-title">Fechas incorrectas y Nota 14 que no existe</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="step"><div class="step-num sn-warn">✗</div><div class="step-text">Estado de resultados dice "diciembre <strong>2024</strong>" pero muestra cifras de 2025</div></div>
+        <div class="step"><div class="step-num sn-warn">✗</div><div class="step-text">Balance general dice "a 31 de diciembre de <strong>2024</strong>" siendo cierre de 2025</div></div>
+        <div class="step"><div class="step-num sn-warn">✗</div><div class="step-text"><strong>Nota 14</strong> referenciada múltiples veces pero no aparece en ningún folio del documento</div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- TAB SIN SOPORTE -->
+  <div id="sinsoporte" class="section">
+    <div class="total-banner">
+      <div class="tb-label">Gastos sin soporte visible del total de $309M</div>
+      <div class="tb-num">$246,2 millones</div>
+      <div class="tb-sub">79% del gasto total del conjunto concentrado en 3 rubros sin respaldo</div>
+    </div>
+
+    <div class="bar-section">
+      <div class="bar-title">Distribución de los $309M en gastos 2025</div>
+      <div class="bar-item">
+        <div class="bar-meta"><span class="bar-name">Vigilancia + todero</span><span class="bar-val red">$160,6M · 52%</span></div>
+        <div class="bar-track"><div class="bar-fill fr" id="bs1" style="width:0%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span class="bar-name">Obras año (sin descripción)</span><span class="bar-val amber">$70,9M · 23%</span></div>
+        <div class="bar-track"><div class="bar-fill fa" id="bs2" style="width:0%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span class="bar-name">Arreglos zonas comunes</span><span class="bar-val purple">$16,5M · 5%</span></div>
+        <div class="bar-track"><div class="bar-fill fp" id="bs3" style="width:0%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span class="bar-name">Resto con soporte</span><span class="bar-val teal">$62,8M · 20%</span></div>
+        <div class="bar-track"><div class="bar-fill fg" id="bs4" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded-purple')">
+      <div class="card-header"><span class="tag tag-ss">Sin soporte</span><span class="card-title">Vigilancia + todero — gasto que casi se duplicó</span><span class="chevron">▾</span></div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Vigilancia 2024</span><span class="val-neutral">$90.447.470</span></div>
+          <div class="calc-row"><span class="calc-label">Vigilancia 2025</span><span class="val-warn">$126.802.809</span></div>
+          <div class="calc-row"><span class="calc-label">Todero 2024</span><span class="val-neutral">$0 (no existía)</span></div>
+          <div class="calc-row"><span class="calc-label">Todero 2025</span><span class="val-warn">$33.816.020</span></div>
+          <div class="calc-row"><span class="calc-label">Incremento real</span><span class="diff-warn">+$70M · +78%</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-warn">!</div><div class="step-text">Se comunicó como aumento del <strong>40%</strong>. El incremento real es <strong>78%</strong> al incluir el todero.</div></div>
+        <div class="step"><div class="step-num sn-warn">?</div><div class="step-text">¿Quién autorizó agregar "todero por empresa" como nuevo rubro de $33,8M?</div></div>
+      </div></div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded-purple')">
+      <div class="card-header"><span class="tag tag-ss">Sin soporte</span><span class="card-title">Obras año — $70,9M sin descripción ni contrato</span><span class="chevron">▾</span></div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Obras año 2024</span><span class="val-ok">$0</span></div>
+          <div class="calc-row"><span class="calc-label">Obras año 2025</span><span class="val-error">$70.936.193</span></div>
+          <div class="calc-row"><span class="calc-label">Incremento</span><span class="diff-badge">de $0 a $70,9M</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-err">!</div><div class="step-text"><strong>Gasto individual más grande del año</strong> — una sola línea sin descripción, proveedor ni contrato visible.</div></div>
+        <div class="step"><div class="step-num sn-err">?</div><div class="step-text">¿Qué obra se realizó? ¿Quién la aprobó? ¿Dónde está el contrato?</div></div>
+      </div></div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded-purple')">
+      <div class="card-header"><span class="tag tag-ss">Sin soporte</span><span class="card-title">Arreglos zonas comunes — $16,5M casi duplicados</span><span class="chevron">▾</span></div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Arreglos 2024</span><span class="val-neutral">$7.070.697</span></div>
+          <div class="calc-row"><span class="calc-label">Arreglos 2025</span><span class="val-error">$16.533.502</span></div>
+          <div class="calc-row"><span class="calc-label">Incremento</span><span class="diff-badge">+$9,4M · +133%</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-err">!</div><div class="step-text">El gasto se multiplicó por 2,3 sin especificar qué zonas, qué arreglos ni quién autorizó.</div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- TAB LEGAL -->
+  <div id="legal" class="section">
+
+    <div class="alerta-ley">
+      <div class="al-title">Fondo de Imprevistos — Ley 675 Art. 35</div>
+      <div class="al-body">El Fondo de Imprevistos aparece en <strong>$0</strong> en los estados financieros 2025 y en <strong>ambas versiones</strong> del presupuesto 2026. La Ley 675 de 2001 lo hace <strong>obligatorio</strong> para toda copropiedad. Su omisión genera responsabilidad directa del administrador y el Consejo.</div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded-warn')">
+      <div class="card-header"><span class="tag tag-ley">Ley 675</span><span class="card-title">Póliza de áreas comunes — pagada pero sin documentar</span><span class="chevron">▾</span></div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Seguro áreas comunes 2024</span><span class="val-neutral">$0 (no aparece)</span></div>
+          <div class="calc-row"><span class="calc-label">Seguro áreas comunes 2025</span><span class="val-warn">$10.800.000 pagados</span></div>
+          <div class="calc-row"><span class="calc-label">Presupuesto 2026</span><span class="val-warn">$11.400.000 proyectados</span></div>
+          <div class="calc-row"><span class="calc-label">Aseguradora conocida</span><span class="val-error">No — no se informó ✗</span></div>
+          <div class="calc-row"><span class="calc-label">Coberturas conocidas</span><span class="val-error">No — no se informó ✗</span></div>
+          <div class="calc-row"><span class="calc-label">Vigencia conocida</span><span class="val-error">No — no se informó ✗</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-warn">!</div><div class="step-text">El conjunto paga <strong>$10,8M anuales</strong> por un seguro del que los copropietarios no saben qué cubre, quién asegura ni hasta cuándo.</div></div>
+        <div class="step"><div class="step-num sn-warn">?</div><div class="step-text">¿Existe la póliza vigente? ¿Cuál es la aseguradora, las coberturas y el valor asegurado de las áreas comunes?</div></div>
+        <div class="step"><div class="step-num sn-blue">i</div><div class="step-text">Para un conjunto de <strong>248 casas</strong> con infraestructura compartida, conocer el amparo de seguros es fundamental ante cualquier siniestro.</div></div>
+      </div></div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded-warn')">
+      <div class="card-header"><span class="tag tag-ley">Ley 675</span><span class="card-title">Fondo de Imprevistos — obligatorio y en $0</span><span class="chevron">▾</span></div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Fondo de Imprevistos 2025</span><span class="val-error">$0 ✗</span></div>
+          <div class="calc-row"><span class="calc-label">Presupuesto 2026 opción A</span><span class="val-error">$0 ✗</span></div>
+          <div class="calc-row"><span class="calc-label">Presupuesto 2026 opción B</span><span class="val-error">$0 ✗</span></div>
+          <div class="calc-row"><span class="calc-label">Lo que exige la Ley 675</span><span class="val-ok">Mínimo 1% del presupuesto anual</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-err">!</div><div class="step-text">Con ingresos de $271,9M, el fondo mínimo obligatorio sería de <strong>aprox. $2,7M anuales</strong>. Lleva al menos dos años en $0.</div></div>
+        <div class="step"><div class="step-num sn-err">!</div><div class="step-text">Sin fondo de imprevistos, cualquier gasto urgente no presupuestado debe cubrirse con cuotas extraordinarias aprobadas en asamblea — o simplemente no se puede atender.</div></div>
+      </div></div>
+    </div>
+
+    <div class="error-card" onclick="toggle(this,'expanded-warn')">
+      <div class="card-header"><span class="tag tag-ley">Ley 675</span><span class="card-title">Consignaciones sin identificar — $27M en el pasivo</span><span class="chevron">▾</span></div>
+      <div class="card-detail"><div class="detail-inner">
+        <div class="calc-box">
+          <div class="calc-row"><span class="calc-label">Consignaciones sin identificar 2024</span><span class="val-neutral">$24.037.558</span></div>
+          <div class="calc-row"><span class="calc-label">Consignaciones sin identificar 2025</span><span class="val-error">$26.998.379</span></div>
+          <div class="calc-row"><span class="calc-label">% del pasivo corriente</span><span class="diff-badge">52,82% del pasivo</span></div>
+        </div>
+        <div class="step"><div class="step-num sn-err">!</div><div class="step-text">Más de la <strong>mitad de la deuda del conjunto</strong> son consignaciones que entraron al banco pero la administración no sabe de quién son.</div></div>
+        <div class="step"><div class="step-num sn-err">!</div><div class="step-text">Llevan al menos <strong>dos años sin identificarse</strong> y el monto creció $2,9M en 2025. Es un desorden contable administrativo grave.</div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- TAB IMPACTO -->
+  <div id="impacto" class="section">
+    <div class="impact-grid">
+      <div class="ic"><div class="ic-num red">−$42M</div><div class="ic-label">Pérdida real ejercicio 2025</div></div>
+      <div class="ic"><div class="ic-num purple">$246M</div><div class="ic-label">Gastos sin soporte (79% del total)</div></div>
+      <div class="ic"><div class="ic-num amber">$27M</div><div class="ic-label">Consignaciones sin identificar</div></div>
+      <div class="ic"><div class="ic-num red">−88%</div><div class="ic-label">Caída en caja disponible</div></div>
+      <div class="ic"><div class="ic-num blue">+78%</div><div class="ic-label">Aumento real seguridad + todero</div></div>
+      <div class="ic"><div class="ic-num amber">$10,8M</div><div class="ic-label">Póliza pagada sin documentar</div></div>
+    </div>
+
+    <div class="bar-section">
+      <div class="bar-title">Gastos que más crecieron en 2025</div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Obras año (de $0)</span><span class="bar-val amber">+$70,9M</span></div><div class="bar-track"><div class="bar-fill fa" id="bi1" style="width:0%"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Todero (nuevo gasto)</span><span class="bar-val purple">+$33,8M</span></div><div class="bar-track"><div class="bar-fill fp" id="bi2" style="width:0%"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Vigilancia +40%</span><span class="bar-val red">+$36M</span></div><div class="bar-track"><div class="bar-fill fr" id="bi3" style="width:0%"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Arreglos zonas comunes +133%</span><span class="bar-val blue">+$9,4M</span></div><div class="bar-track"><div class="bar-fill fb" id="bi4" style="width:0%"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Gastos asamblea +251%</span><span class="bar-val teal">$853K→$3M</span></div><div class="bar-track"><div class="bar-fill ft" id="bi5" style="width:0%"></div></div></div>
+    </div>
+
+    <div class="bar-section">
+      <div class="bar-title">Presupuesto 2026 vs gasto real 2025</div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Ingresos 2026 propuestos</span><span class="bar-val teal">$277,7M</span></div><div class="bar-track"><div class="bar-fill ft" id="bi6" style="width:0%"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Gastos reales 2025</span><span class="bar-val red">$314M</span></div><div class="bar-track"><div class="bar-fill fr" id="bi7" style="width:0%"></div></div></div>
+    </div>
+  </div>
+
+  <!-- TAB PREGUNTAS -->
+  <div id="preguntas" class="section">
+    <div class="pq"><div class="pq-num blue">Pregunta 1 · Cálculos</div><div class="pq-text">¿Por qué la variación del descuento por pronto pago aparece como $9,3M cuando la diferencia real es $1,5M?</div><div class="pq-sub">El documento sumó en lugar de restar. Diferencia de $7,7 millones en el estado de resultados.</div></div>
+    <div class="pq"><div class="pq-num blue">Pregunta 2 · Nota 9 vs 15</div><div class="pq-text">¿Por qué la Nota 9 muestra −$24,6M y la Nota 15 dice −$42,1M para el mismo resultado?</div><div class="pq-sub">$17,5 millones de diferencia entre dos notas del mismo documento certificado por el contador.</div></div>
+    <div class="pq"><div class="pq-num blue">Pregunta 3 · Nota 14</div><div class="pq-text">¿Dónde está la Nota 14 referenciada múltiples veces en los estados financieros?</div><div class="pq-sub">Aparece citada pero no existe en ningún folio del documento entregado a los copropietarios.</div></div>
+    <div class="pq ss"><div class="pq-num amber">Pregunta 4 · Obras $70,9M</div><div class="pq-text">¿Cuál es el contrato, el proveedor y quién autorizó los $70,9M en "obras año"?</div><div class="pq-sub">Gasto más grande del año. Era $0 en 2024. Sin descripción ni respaldo en el documento.</div></div>
+    <div class="pq ss"><div class="pq-num amber">Pregunta 5 · Arreglos $16,5M</div><div class="pq-text">¿Qué se arregló, dónde, cuánto costó cada intervención y quién lo autorizó?</div><div class="pq-sub">Subió 133% respecto a 2024 sin especificación de obra ni acta de aprobación.</div></div>
+    <div class="pq ss"><div class="pq-num amber">Pregunta 6 · Todero $33,8M</div><div class="pq-text">¿Quién y cuándo aprobó agregar "todero por empresa" como nuevo gasto de $33,8M anuales?</div><div class="pq-sub">No existía en 2024. El gasto real en seguridad subió 78%, no el 40% comunicado.</div></div>
+    <div class="pq law"><div class="pq-num purple">Pregunta 7 · Póliza</div><div class="pq-text">¿Cuál es la aseguradora, coberturas y vigencia de la póliza de áreas comunes por la que se pagaron $10,8M?</div><div class="pq-sub">El conjunto paga pero los copropietarios no saben qué amparo tienen ante un siniestro.</div></div>
+    <div class="pq law"><div class="pq-num purple">Pregunta 8 · Fondo de Imprevistos</div><div class="pq-text">¿Por qué el Fondo de Imprevistos lleva dos años en $0 si la Ley 675 lo exige?</div><div class="pq-sub">Con ingresos de $271,9M el mínimo obligatorio sería ~$2,7M. Su ausencia es ilegal.</div></div>
+    <div class="pq law"><div class="pq-num purple">Pregunta 9 · Consignaciones</div><div class="pq-text">¿Cuándo y cómo se van a identificar los $27M en consignaciones sin dueño?</div><div class="pq-sub">Representan el 52% del pasivo corriente. Llevan dos años sin identificarse y siguen creciendo.</div></div>
+  </div>
+</div>
+
+<script>
+function showTab(id){
+  const tabs=['errores','sinsoporte','legal','impacto','preguntas'];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',tabs[i]===id));
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
+  if(id==='sinsoporte') setTimeout(()=>anim([['bs1',52],['bs2',23],['bs3',5],['bs4',20]]),150);
+  if(id==='impacto') setTimeout(()=>anim([['bi1',95],['bi2',60],['bi3',40],['bi4',28],['bi5',35],['bi6',88],['bi7',100]]),150);
+}
+function anim(pairs){pairs.forEach(([id,p])=>{const e=document.getElementById(id);if(e){e.style.width='0%';setTimeout(()=>e.style.width=p+'%',80);}});}
+function toggle(card,cls){
+  const detail=card.querySelector('.card-detail');
+  const chevron=card.querySelector('.chevron');
+  const isOpen=detail.classList.contains('open');
+  document.querySelectorAll('.card-detail.open').forEach(d=>{
+    d.classList.remove('open');
+    const c=d.closest('.error-card');
+    c.classList.remove('expanded','expanded-purple','expanded-warn');
+    c.querySelector('.chevron').style.transform='rotate(0deg)';
+  });
+  if(!isOpen){detail.classList.add('open');card.classList.add(cls);chevron.style.transform='rotate(180deg)';}
+}
+</script>
